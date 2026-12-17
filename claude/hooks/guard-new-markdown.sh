@@ -39,7 +39,7 @@ while [[ ! -d "$probe_dir" && "$probe_dir" != "/" ]]; do
   probe_dir=$(dirname "$probe_dir")
 done
 repo_root=$(git -C "$probe_dir" rev-parse --show-toplevel 2>/dev/null || true)
-if [[ "$allowed_doc" -eq 1 && -n "$repo_root" && "$repo_root" != "/home/okymi" && "$target_dir" == "$repo_root/docs" ]]; then
+if [[ "$allowed_doc" -eq 1 && -n "$repo_root" && "$repo_root" != "$HOME" && "$target_dir" == "$repo_root/docs" ]]; then
   serious_project=0
   for marker in package.json pyproject.toml Cargo.toml go.mod pom.xml build.gradle Makefile CMakeLists.txt docker-compose.yml compose.yml; do
     if [[ -e "$repo_root/$marker" ]]; then

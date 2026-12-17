@@ -1,0 +1,16 @@
+title = "claude-setup"
+
+[extend]
+useDefault = true
+
+# Skills ship fake credentials as test fixtures and documentation examples.
+# Nothing here is a live secret; real findings anywhere else still fail the scan.
+[allowlist]
+description = "fixtures and documentation examples inside vendored skills"
+paths = [
+  '''skills/.*/tests?/''',
+  '''skills/.*/(assets|expected_outputs|references|templates)/''',
+  '''skills/api-design-reviewer/SKILL\.md''',
+  '''skills/coding-agent-rollout/scripts/''',
+  '''skills/skill-retro/scripts/collect_sessions\.py''',
+]
