@@ -1,0 +1,2 @@
+#!/bin/sh
+exec python3 "$HOME/.agents/skills/team-git-workflow/scripts/teamflow.py" "$@"
